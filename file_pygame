@@ -1,0 +1,35 @@
+from pygame import*
+window = display.set_mode((700, 700))
+backgraund = transform.scale(image.load('abstract.png'), (700, 700))
+FPS = 60
+timer = time.Clock()
+game = True
+
+class player():
+    def __init__(self, image_, x, y, speed, x_x, y_y):
+        self.image2 = transform.scale(image.load(image_), (x_x ,y_y))
+        self.rect = self.image2.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+        self.speed = speed
+    def player_blit(self):
+        window.blit(self.image2, (self.rect.x, self.rect.y))
+    
+math_player = player('math.png', 350, 350, 10, 90, 90)
+backgraund_player = player('backraund.png', 640, 350, 10, 30, 200)
+backgraund_player2 = player('backraund.png', 30, 350, 10, 30, 200)
+
+
+while game != False:
+    for i in event.get():
+        if i.type == QUIT:
+            game = False
+    
+    
+    window.blit(backgraund, (0, 0))
+    math_player.player_blit()
+    backgraund_player.player_blit()
+    backgraund_player2.player_blit()
+    
+    display.update()
+    timer.tick(FPS)
